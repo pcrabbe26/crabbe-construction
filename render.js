@@ -1,8 +1,7 @@
 // Builds every page of the Crabbe Construction & Design site from its content files.
 //
-// One renderer, two callers: build.js runs it in Node to publish the site, and the Ask Claude
-// page runs it in the browser to show changes before they are published. It only turns text into
-// text: no files, no network, nothing that differs between the two.
+// build.js runs it in Node to publish the site. It only turns text into text: no files, no network.
+// (The `preview` option and its data-edit marks were for the Ask Claude page, since removed.)
 
 export const RESERVED = new Set(["index", "work", "guide", "ask"]);   // page names the site itself uses
 
@@ -213,8 +212,8 @@ ${signoff}
     // The wordmark: first word large, the rest small beneath it.
     const cut = name.indexOf(" ");
     const wordmark = `<i class="mark" aria-hidden="true"></i><span class="words">${cut < 0 ? `<b>${esc(name)}</b>` : `<b>${esc(name.slice(0, cut))}</b><small>${esc(name.slice(cut + 1))}</small>`}</span>`;
-    // Client login: the portal once it has an address, until then the "For our clients" band on the home page.
-    const portal = /^https?:\/\//.test(site.portal_url || "") ? site.portal_url : site.clients_title ? "./#clients" : "";
+    // Client login: shown in the top bar only once the portal has an address (content/site.json "portal_url").
+    const portal = /^https?:\/\//.test(site.portal_url || "") ? site.portal_url : "";
     const login = portal ? `<a class="login" href="${esc(portal)}">Client login</a>` : "";
     // noindex while this copy sits next to the live constructioncrabbe.com. Filling in the site's
     // address (content/site.json "url") lifts it and adds the canonical link, and build.js then

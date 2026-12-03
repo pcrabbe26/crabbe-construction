@@ -4,12 +4,13 @@
 
 backend:
   name: github
-  repo: Architeuthis-Flux/crabbe-construction
+  repo: pcrabbe26/crabbe-construction
   branch: main
-  # Sign-in server (shared, deployed from the friend-sites kit): makes the "Sign In with GitHub" button work.
-  base_url: https://crabbe-construction-auth.kevinc-af9.workers.dev
+  # Sign in with a GitHub access token only (no sign-in server). The editor's sign-in page links to
+  # GitHub's form for a fine-grained token; give it this one repository and Contents: Read and write.
+  auth_methods: [token]
 
-site_url: https://architeuthis-flux.github.io/crabbe-construction/
+site_url: https://crabbecd.com
 
 # Every uploaded photo lands in one folder, shrunk to web size on the way in (phone photos are 5-10 MB).
 media_folder: photos

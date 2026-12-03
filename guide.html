@@ -51,7 +51,7 @@ kbd { padding: .1em .45em; border: 1px solid rgba(25, 42, 61, .3); border-radius
 <header class="top"><div class="wrap">
 <a class="brand" href="./"><img src="logo.svg" alt="" width="44" height="44"><span>Crabbe Construction &amp; Design</span></a>
 <a class="tel" href="admin/">Open the editor</a>
-<nav aria-label="Guide"><a href="./">The site</a><a href="ask.html">Ask Claude</a><a href="#help">Help</a></nav>
+<nav aria-label="Guide"><a href="./">The site</a><a href="#help">Help</a></nav>
 </div></header>
 
 <main id="main">
@@ -65,10 +65,9 @@ kbd { padding: .1em .45em; border: 1px solid rgba(25, 42, 61, .3); border-radius
 
 <div class="start">
 <p>Everything is done on one page, called <strong>the editor</strong>. Bookmark it:</p>
-<p class="addr">architeuthis-flux.github.io/crabbe-construction/admin/</p>
+<p class="addr">pcrabbe26.github.io/crabbe-construction/admin/</p>
 <a class="btn" href="admin/">Open the editor</a>
 <p>It works in the browser on a computer or a phone. There is nothing to install.</p>
-<p>Rather just say what you want? <a href="#ask">Ask Claude</a> can make most of these changes for you, and shows you the result before it goes live.</p>
 </div>
 
 <ol class="toc">
@@ -80,17 +79,20 @@ kbd { padding: .1em .45em; border: 1px solid rgba(25, 42, 61, .3); border-radius
 <li><a href="#home">Change the words on the home page</a></li>
 <li><a href="#page">Add a new page</a></li>
 <li><a href="#delete">Delete something</a></li>
-<li><a href="#ask">Or ask Claude to do it</a></li>
 <li><a href="#help">If something goes wrong</a></li>
 </ol>
 
 <section id="setup">
 <h2><small>Do this once</small>One-time setup</h2>
-<p>Each of you needs your own free GitHub account. It takes about five minutes.</p>
+<p>You need a free GitHub account and an access token, which is the key the editor signs in with. It takes about ten minutes.</p>
 <ol class="steps">
-<li>Go to <a href="https://github.com/signup">github.com/signup</a> and create an account with your own email address. Choose a password only you know.</li>
-<li>Send Kevin the username you picked.</li>
-<li>Kevin adds you to the website. GitHub then emails you an invitation: open it and click <strong>Accept invitation</strong>.</li>
+<li>If you do not have a GitHub account yet, go to <a href="https://github.com/signup">github.com/signup</a> and create one with your own email address. Choose a password only you know.</li>
+<li>Open the editor and click <strong>Sign In Using Access Token</strong>. The box that opens has a link to GitHub's page for making a token; click it. (Or on github.com: your picture, then <strong>Settings</strong>, <strong>Developer settings</strong>, <strong>Personal access tokens</strong>, <strong>Fine-grained tokens</strong>, <strong>Generate new token</strong>.)</li>
+<li>Give the token a name you will recognise, such as "Website editor", and choose how long it lasts.</li>
+<li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick <strong>crabbe-construction</strong>.</li>
+<li>Under <strong>Permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>. Leave everything else as it is.</li>
+<li>Click <strong>Generate token</strong> and copy the long code it shows. GitHub shows it only once.</li>
+<li>Paste it into the editor's box and sign in. Do not save the token anywhere else, and never send it to anyone.</li>
 <li>Bookmark the editor address at the top of this page.</li>
 </ol>
 <details class="why">
@@ -104,15 +106,14 @@ kbd { padding: .1em .45em; border: 1px solid rgba(25, 42, 61, .3); border-radius
 <h2><small>Every now and then</small>Signing in</h2>
 <ol class="steps">
 <li>Open the editor.</li>
-<li>Click <strong>Sign In with GitHub</strong>. Ignore the other button; that one is for Kevin.
-<figure class="shot small"><img src="guide/sign-in-buttons.jpg" width="440" height="126" alt="Two buttons: Sign In with GitHub, and Sign In Using Access Token."><figcaption>Use the top button.</figcaption></figure></li>
-<li>The first time only, a small GitHub window asks you to <strong>Authorize Crabbe Construction Editor</strong>. Click the green <strong>Authorize</strong> button.</li>
+<li>Click <strong>Sign In Using Access Token</strong> and paste your token.</li>
 <li>The editor opens. You stay signed in on that computer or phone, so most days you skip straight to editing.</li>
+<li>When the token runs out, the editor asks you to sign in again. Make a new token the same way as in the setup above and paste that one in.</li>
 </ol>
 <details class="why">
 <summary>What is the sign-in actually doing?</summary>
-<p>The editor asks GitHub who you are. GitHub checks with a small sign-in helper that Kevin runs, then hands the editor a temporary pass. That pass only works on this website's folder, and it renews itself quietly in the background.</p>
-<p>Your password never goes to the editor. If you have not used the editor for about six months, it will ask you to click the sign-in button again.</p>
+<p>The token is a pass you made yourself on GitHub. It only opens this website's folder, it only lets the editor read and save files there, and it stops working on the date you chose. The editor keeps it in your browser and uses it to save your changes.</p>
+<p>Your password never goes to the editor. If a token is ever lost or shared by mistake, delete it on GitHub (the same page where you made it) and make a new one.</p>
 </details>
 </section>
 
@@ -233,44 +234,7 @@ kbd { padding: .1em .45em; border: 1px solid rgba(25, 42, 61, .3); border-radius
 <p>Deleting a project leaves its photos in the photo library. To remove a photo for good, open it in the photo library and click <strong>Delete</strong> there.</p>
 <details class="why">
 <summary>Is it gone forever?</summary>
-<p>No. GitHub keeps the history of every change, including deletions, so anything removed by mistake can be brought back. Ask Kevin and say roughly when it was deleted.</p>
-</details>
-</section>
-
-<section id="ask">
-<h2><small>The quick way</small>Or ask Claude to do it</h2>
-<p>Claude is an AI assistant. On the <a href="ask.html">Ask Claude</a> page the website is on the left and Claude is on the right. You say what you want in your own words, and you watch the change appear on the left before anyone else can see it.</p>
-<ol class="steps">
-<li>Open <a href="ask.html">Ask Claude</a> and click <strong>Sign in with GitHub</strong>, the same account as the editor.</li>
-<li>Type what you want. For example: "Change the phone number to (831) 555-0100", "Shorten the description of the Deer Flats project", or "Make the phone number at the top bigger".</li>
-<li>To talk about one particular thing on the page, click <strong>Point at something</strong> above the website, then click the thing itself. A pink outline shows what you are about to pick. Then say what should happen to it: "make this bigger", "move this photo to the end".</li>
-<li>To add photos, click <strong>Add photos</strong> under the message box, or drag them onto the right-hand side. Then say where they go: "Add these to the Connoly project".
-<figure class="shot"><img src="guide/ask-photo.jpg" width="800" height="500" loading="lazy" alt="Ask Claude with a project page on the left. On the right, Claude says it added a photo to the project and describes it. A box lists what is ready to publish: Design, a project, and 1 new photo."><figcaption>A photo added to a project. The list under Ready to publish shows everything that will change.</figcaption></figure></li>
-<li>Look at the left side. Whatever Claude prepared is already showing there, and you can click around the site as usual. Only you can see it so far.
-<figure class="shot"><img src="guide/ask-design.jpg" width="800" height="500" loading="lazy" alt="Ask Claude after a request to make the phone number bigger. The website on the left already shows the bigger phone number, and the right side has a Publish button and a Discard these changes link."><figcaption>"Make this a little bigger and bolder", after pointing at the phone number. The website on the left already shows it.</figcaption></figure></li>
-<li>If it is what you meant, press <strong>Publish</strong>. If it is not, say what to fix, or press <strong>Discard these changes</strong> to drop it.</li>
-<li>Give it a minute, then open the real site and look.</li>
-</ol>
-<p>Claude can change wording, projects, pages and photos, and how things look: colours, sizes, spacing, where things sit. It cannot invent a new kind of section or feature; that is still Kevin.</p>
-<p>Drag the bar between the two sides to make Claude's side wider or narrower. <strong>Hide</strong> tucks it away so the website fills the window, and <strong>Show Claude</strong> brings it back.</p>
-<p><strong>On a phone</strong> the two sides become two tabs at the top: <strong>Claude</strong> and <strong>The site</strong>. Tap The site to see the change, and Claude to carry on.</p>
-<figure class="shot small"><img src="guide/ask-phone.jpg" width="375" height="812" loading="lazy" alt="Ask Claude on a phone, showing the Claude tab with a conversation and the message box." style="max-width: min(100%, 17rem)"><figcaption>Ask Claude on a phone.</figcaption></figure>
-<details class="why">
-<summary>What am I looking at on the left?</summary>
-<p>A copy of the website built right there in your browser, from the site's files plus whatever Claude has prepared. It is not the real site, so nothing you see there is public until you press Publish. If you discard, it goes back to how the real site is.</p>
-</details>
-<details class="why">
-<summary>What is Claude actually doing?</summary>
-<p>It reads the same small files the editor works with, writes new versions of the ones that need changing, and holds them until you decide. Changes to how things look go into one small separate file, so undoing one is just taking a line back out.</p>
-<p>Publish saves everything together, the same way the editor's Save button does, with your name on the change. So the same one-minute wait applies, and the same history means a mistake can be undone.</p>
-</details>
-<details class="why">
-<summary>What happens to my photos?</summary>
-<p>Each photo is shrunk to web size in your browser before it goes anywhere. That also strips out what a phone tucks inside the file, including where the photo was taken. Claude is shown a small copy so it can tell the photos apart. A photo that no page ends up using is not published.</p>
-</details>
-<details class="why">
-<summary>Does it cost anything?</summary>
-<p>Each request costs somewhere between a few cents and about twenty, which Kevin covers. Use it whenever it saves you time on a real change.</p>
+<p>No. GitHub keeps the history of every change, including deletions, so anything removed by mistake can be brought back. Ask Claude to bring it back (open the website in the Claude app) and say roughly when it was deleted.</p>
 </details>
 </section>
 
@@ -280,10 +244,10 @@ kbd { padding: .1em .45em; border: 1px solid rgba(25, 42, 61, .3); border-radius
 <li><strong>I saved, but the site looks the same.</strong> Wait two minutes, then reload the page. On a phone, pull down to refresh.</li>
 <li><strong>The Save button is grey.</strong> Nothing has changed yet.</li>
 <li><strong>A box has a red star.</strong> It has to be filled in before you save.</li>
-<li><strong>I changed something and it looks wrong.</strong> Open it again, fix it and save. If you cannot get it back to how it was, ask Kevin: every save is recorded and can be undone.</li>
-<li><strong>It is asking me to sign in again.</strong> Click <strong>Sign In with GitHub</strong>. Nothing is lost.</li>
+<li><strong>I changed something and it looks wrong.</strong> Open it again, fix it and save. If you cannot get it back to how it was, ask Claude in the Claude app: every save is recorded and can be undone.</li>
+<li><strong>It is asking me to sign in again.</strong> Your token has probably run out. Make a new one (see One-time setup) and paste it in. Nothing is lost.</li>
 <li><strong>A photo looks cut off on a card.</strong> Cards and gallery tiles trim photos to a common shape. Click the photo on the site to see all of it.</li>
-<li><strong>Anything else.</strong> Text Kevin.</li>
+<li><strong>Anything else.</strong> Open the website in the Claude app and describe what you see.</li>
 </ul>
 </section>
 

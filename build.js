@@ -5,8 +5,8 @@
 //                            work.html and one page per project / page from content/*.json
 //   node build.js --test     self-check
 //
-// No dependencies. The pages themselves come from render.js, which the Ask Claude page also runs
-// in the browser. The editor at admin/ (Sveltia CMS) and Ask Claude write the JSON this reads.
+// No dependencies. The pages themselves come from render.js. The editor at admin/ (Sveltia CMS)
+// writes the JSON this reads.
 // The GitHub workflow runs this after every save and publishes _site/.
 
 import assert from "node:assert/strict";
@@ -18,8 +18,8 @@ import { fileURLToPath } from "node:url";
 import { buildSite, esc, jsonLd, num, paras, rich, slugify, tel } from "./render.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
-const ASSETS = ["admin", "fonts", "photos", "thumbs", "guide", "guide.html", "ask.html", "ask.js", "ask.site.js", "ask.site.css",
-  "render.js", "site.css", "site.js", "logo.svg", "logo-navy.png"];   // published as they are
+const ASSETS = ["admin", "fonts", "photos", "thumbs", "guide", "guide.html",
+  "site.css", "site.js", "logo.svg", "logo-navy.png"];   // published as they are
 const DESIGN = "content/design.css";   // design overrides, published as design.css next to site.css
 
 // The content files: content/site.json and every .json directly inside content/projects and content/pages.
@@ -98,7 +98,7 @@ function build(out) {
   const url = siteUrl();
   if (url) {
     writeFileSync(join(out, "sitemap.xml"), sitemap(url, [...pages.keys()]));
-    writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /ask.html\nDisallow: /guide.html\n\nSitemap: ${url}/sitemap.xml\n`);
+    writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /guide.html\n\nSitemap: ${url}/sitemap.xml\n`);
   }
   const bad = brokenLinks(out);
   for (const b of bad) console.error("crabbe: missing file:", b);
@@ -184,8 +184,10 @@ function selftest() {
   files.set("content/site.json", files.get("content/site.json").replace('"license":"123"', '"license":"123","clients_title":"One place","clients_points":[{"title":"A","text":"b"}]'));
   const withClients = buildSite({ files, hasPhoto: () => true }).pages.get("index.html");
   assert.ok(withClients.includes('class="clients') && withClients.includes("Client login coming soon") && withClients.includes("<h3>A</h3><p>b</p>"));
+  assert.ok(!withClients.includes('class="login"'));                                        // no top-bar button until the portal exists
   files.set("content/site.json", files.get("content/site.json").replace('"license":"123"', '"license":"123","portal_url":"https://example.com/portal"'));
-  assert.ok(buildSite({ files, hasPhoto: () => true }).pages.get("index.html").includes('<a class="btn solid" href="https://example.com/portal">Client login</a>'));
+  const portaled = buildSite({ files, hasPhoto: () => true }).pages.get("index.html");
+  assert.ok(portaled.includes('<a class="btn solid" href="https://example.com/portal">Client login</a>') && portaled.includes('<a class="login" href="https://example.com/portal">'));
   assert.ok(sitemap("https://example.com", ["index.html", "work.html"]).includes("<loc>https://example.com/</loc>") );
 
   // The real site builds, and nothing it links to is missing.

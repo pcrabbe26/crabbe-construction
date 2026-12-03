@@ -14,4 +14,3 @@ Read `HANDOFF.md` before your first change. It says what in this repo still poin
 - The repo and the site are public. Never put customers' or subcontractors' names, addresses, schedules or prices in it, and never a key, token or password.
 - Only real facts go on the site. Do not make up project details, prices, dates, licence numbers or customer quotes, and do not add placeholder entries.
 - Keep the look that is there unless Phil asks for a change.
-- `ask.html` and `ask.js` are copies of files shared with other sites. See `HANDOFF.md` before touching them.
