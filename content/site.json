@@ -1,33 +1,83 @@
 {
   "name": "Crabbe Construction & Design",
   "area": "Monterey Peninsula, California",
+  "city": "Pacific Grove",
+  "state": "CA",
+  "license": "1088781",
+  "url": "",
+  "seo_title": "Crabbe Construction & Design | General Contractor on the Monterey Peninsula",
+  "seo_description": "Licensed general contractor on the Monterey Peninsula: new homes, additions, remodels, custom built-ins and design in Monterey, Pacific Grove and Carmel.",
   "phone": "(831) 220-2362",
   "email": "",
-  "hero_photo": "/photos/deer-flats-02.webp",
-  "headline": "Design-forward building on the Monterey Peninsula",
-  "intro": "Construction & Design company on Monterey Peninsula with design services, specializing in new build, remodels, additions, built-ins, and more.",
+  "form_key": "",
+  "hero_photo": "/photos/tool-belt.webp",
+  "hero_alt": "A carpenter's tool belt and framing hammer resting on a job site",
+  "hero_photos": [],
+  "services_photo": "/photos/deer-flats-21.webp",
+  "headline": "New builds, additions, remodels and custom built-ins on the Monterey Peninsula.\nLicensed and bonded design-build contractor.",
+  "intro": "From new builds to custom built-ins, we know how to build your project anywhere on the Monterey Peninsula.",
+  "approach_title": "Design and build, under one roof",
+  "approach": "From the first line on paper to the last nail in the wall, your vision stays intact.\n\nNo hand-offs, no gaps, no surprises.\n\nWe design it, and we build it, with you every step along the way.",
   "services": [
     {
       "title": "New Building & Addition",
-      "text": "Building from the ground up gives the best opportunity to create a space that fits your every need. Our team works closely with the client, architects, civil and structural engineers, and city planning commission to account for every detail and ensure that projects flow smoothly from planning through building to deliver a successful and beautiful project."
+      "text": "Building from the ground up gives the best opportunity to create a space that fits your every need. Our team works closely with the client, architects, civil and structural engineers, and the city planning commission to account for every detail and ensure that projects flow smoothly from planning through building to deliver a successful and beautiful project.",
+      "icon": "build"
     },
     {
       "title": "Remodel & Renovation",
-      "text": "Whether it is your kitchen, bathroom, interior or exterior living space, our team can shape your existing space into the home of your dreams with creativity and intelligent design.\n\nDesigns, material selection, project feedback, budgeting, permitting, and scheduling are streamlined and tracked, making the remodeling process transparent, much simpler, more enjoyable, and easier to trust."
+      "text": "Whether it is your kitchen, bathroom, interior or exterior living space, our team can shape your existing space into the home of your dreams with creativity and intelligent design.\n\nDesigns, material selection, project feedback, budgeting, permitting, and scheduling are streamlined and tracked, making the remodeling process transparent, much simpler, more enjoyable, and easier to trust.",
+      "icon": "remodel"
     },
     {
-      "title": "Custom Built-in Cabinets",
-      "text": "Some spaces need custom solutions. Our team can design and build custom built-ins for your space. Transform an unused space into a functional part of your home. Offices, entertainment centers, closets, and more."
+      "title": "Deck & Siding",
+      "text": "Decks, railings and siding take the worst of the coastal weather. Our team builds new decks and replaces worn siding with materials chosen to hold up to salt air and fog, finished to suit your home.",
+      "icon": "deck"
     },
     {
       "title": "Design & Consultation",
-      "text": "From color palettes to building plans, our design team can help you get your project started. Utilize our experience and expertise to select finishes and materials. Our honest opinion can help you create your ideal living space while meeting your budget needs. Work with our team on a level that suits your needs to see your project to completion."
+      "text": "From color palettes to building plans, our design team can help you get your project started. Utilize our experience and expertise to select finishes and materials. Our honest opinion can help you create your ideal living space while meeting your budget needs. Work with our team on a level that suits your needs to see your project to completion.\n\nWe also design and build custom built-in cabinets: offices, entertainment centers, closets, and more.",
+      "icon": "design"
     }
   ],
-  "philosophy": "We focus on quality craftsmanship in our design forward building. With honest communication, thoughtful planning, and genuine care, we build lasting relationships with our clients creating living spaces tailored to their vision. Our ongoing pursuit of knowledge keeps us up to date on the latest building techniques and materials that, coupled with our tried and tested experience, deliver the highest quality product.",
+  "philosophy": "We focus on quality craftsmanship in our design-forward building. With honest communication, thoughtful planning, and genuine care, we build lasting relationships with our clients, creating living spaces tailored to their vision. Our ongoing pursuit of knowledge keeps us up to date on the latest building techniques and materials that, coupled with our tried and tested experience, deliver the highest quality product.",
   "owner": "Phillip Crabbe",
   "portrait": "/photos/phil-crabbe.webp",
   "about_title": "Experience",
-  "about": "Phillip Crabbe has over 15 years of hands on building and high end construction management on Monterey Peninsula. During his journey from a laborer to project manager, Phil has always gravitated towards craftsmanship and quality in building projects. Over the years he has gained trusting relationships with his clients by ensuring clear communications and commitment to their vision while being mindful of the projects' budget. Phil's drive to providing service of the highest quality in construction, paying particular attention to working efficiently while keeping the lines of communication with clients clear and concise pushed him to start his own company in 2022. Today Crabbe Construction & Design is a family owned business that is eager to cater to your project's specific needs in a timely manner.",
-  "contact_lead": "We would like to hear from you and make your vision come true"
+  "about": "Phillip Crabbe has over two decades of hands-on building and high-end construction management on the Monterey Peninsula. During his journey from laborer to project manager, Phil has always gravitated towards craftsmanship and quality in building projects. Over the years he has gained trusting relationships with his clients by ensuring clear communications and commitment to their vision while being mindful of the project's budget. Phil's drive to provide service of the highest quality in construction, paying particular attention to working efficiently while keeping the lines of communication with clients clear and concise, pushed him to start his own company in 2022. Today Crabbe Construction & Design is a family-owned business that is eager to cater to your project's specific needs in a timely manner.",
+  "clients_label": "For our clients",
+  "clients_title": "Your whole project, in one place",
+  "clients_text": "Every client gets a private project page: the schedule, weekly photo updates, documents, and a selections room where we narrow down tile, fixtures, colors and finishes together, room by room.",
+  "clients_points": [
+    {
+      "title": "Selections",
+      "text": "Compare options, comment and approve, room by room."
+    },
+    {
+      "title": "Schedule",
+      "text": "See what is happening this week and what is next."
+    },
+    {
+      "title": "Photo updates",
+      "text": "Progress photos straight from the job site."
+    },
+    {
+      "title": "Home record",
+      "text": "Every finish and spec sheet, kept after we finish."
+    }
+  ],
+  "portal_url": "",
+  "contact_lead": "Tell us about your project. We'd like to help you build it.",
+  "map_place": "Monterey, CA",
+  "map_zoom": 11,
+  "towns": [
+    "Monterey",
+    "Pacific Grove",
+    "Carmel-by-the-Sea",
+    "Carmel Valley",
+    "Pebble Beach",
+    "Seaside",
+    "Del Rey Oaks",
+    "Marina"
+  ]
 }

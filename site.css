@@ -13,6 +13,14 @@
   --slate: #597882;      /* philosophy block */
   --sand: #cdbda2;       /* accent block and drafting lines */
   --sand-pale: #f4f1ea;  /* sand, thinned out, behind the project cards */
+  --sand-soft: #e7ddcc;  /* the clients and intro cards: a light tan, a step paler than the sand boxes */
+  --sand-light: #d9cdb8; /* every sand box and band: intro, cards, Experience, Contact */
+  --light: #e4ecee;      /* body text on dark */
+  --haze: #a7b8bd;       /* small capitals on dark */
+  --title: #7191a0;      /* big section titles on dark: the slate, lifted enough to read */
+  --deep-2: #2c4750;     /* boxes on a dark band */
+  --wash-dark: rgba(35, 56, 63, .9);     /* over the pinned photo: Services, Recent Works */
+  --wash-cream: rgba(244, 241, 234, .8); /* over the pinned photo: Design and build, About */
   --paper: #fafbfc;
   --muted: #56616b;
   --serif: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
@@ -23,7 +31,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); }
+body { margin: 0; background: var(--sand-pale); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); }
 main { overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -36,7 +44,9 @@ p, figure, blockquote { margin: 0; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 20; padding: .5rem 1rem; background: #fff; }
 
 .btn { display: inline-block; padding: .9rem 1.6rem; border: 1px solid currentColor; font: 500 .75rem/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s; }
-.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn:hover { background: var(--sand); border-color: var(--sand); color: var(--ink); }
+.btn.dark { background: var(--deep); border-color: var(--deep); color: #fff; }   /* the filled button on a light band */
+.btn.dark:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn.solid { background: var(--sand); border-color: var(--sand); color: var(--ink); }
 .btn.solid:hover { background: #fff; border-color: #fff; color: var(--ink); }
 
@@ -48,76 +58,168 @@ p, figure, blockquote { margin: 0; }
 
 /* ---------- header ---------- */
 .top { position: sticky; top: 0; z-index: 10; background: var(--deep); color: #fff; }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; padding-block: .6rem; }
-.brand { display: flex; align-items: center; gap: .75rem; font: 500 .75rem/1.5 var(--sans); letter-spacing: .28em; text-transform: uppercase; text-decoration: none; }
-.brand img { width: 2.75rem; height: 2.75rem; }
-.top nav { order: 2; display: flex; align-items: center; gap: 1.75rem; margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; padding-block: .85rem; }
+.brand { display: flex; align-items: center; gap: .85rem; text-transform: uppercase; text-decoration: none; }
+/* The logo, drawn in one flat colour (the menu's) by using the file as a stencil. */
+.brand .mark { flex: none; width: 2.75rem; height: 2.75rem; background: var(--light); -webkit-mask: url(logo.svg) center / contain no-repeat; mask: url(logo.svg) center / contain no-repeat; }
+.brand .words { display: grid; gap: .35rem; }
+.brand b { font: 400 1.5rem/1 var(--serif); letter-spacing: .22em; color: var(--sand); }
+.brand small { font: 400 .625rem/1 var(--sans); letter-spacing: .34em; color: var(--haze); }
+.top nav { display: flex; align-items: center; gap: 1.75rem; margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .top nav::-webkit-scrollbar { display: none; }
-.top nav a { padding-block: .5rem; border-bottom: 1px solid transparent; font: 400 .75rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: rgba(255, 255, 255, .82); }
+.top nav a { padding-block: .5rem; border-bottom: 1px solid transparent; font: 400 .75rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--light); }
 .top nav a:hover, .top nav a[aria-current] { color: #fff; border-bottom-color: var(--sand); }
-.top .tel { order: 3; padding: .55rem .9rem; border: 1px solid var(--sand); font: 400 .75rem/1 var(--sans); letter-spacing: .12em; text-decoration: none; white-space: nowrap; color: var(--sand); }
-.top .tel:hover { background: var(--sand); color: var(--ink); }
+.top .tel { font: 400 .9375rem/1 var(--sans); letter-spacing: .06em; text-decoration: none; white-space: nowrap; color: var(--sand); }
+.top .tel:hover { color: #fff; }
+.top .login { padding: .8rem 1.1rem; background: var(--sand); color: var(--ink); font: 500 .75rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.top .login:hover { background: #fff; }
 
 /* ---------- home: hero ---------- */
-.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(82vh, 46rem); background: var(--deep); color: #fff; }
-.hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(35, 56, 63, .92), rgba(35, 56, 63, .34) 50%, rgba(35, 56, 63, 0) 85%); }
-.hero .wrap { padding-block: clamp(3rem, 8vw, 5.5rem); }
-.hero h1 { font-weight: 400; font-size: clamp(1.9rem, 5.4vw, 4.25rem); letter-spacing: .14em; text-transform: uppercase; }
-.hero h1 small { display: block; margin-top: .9rem; font: 400 clamp(.8rem, 1.5vw, 1.05rem)/1 var(--sans); letter-spacing: .55em; color: var(--sand); }
-.hero .lede { max-width: 26ch; margin-top: 1.75rem; font: italic 400 clamp(1.3rem, 2.4vw, 1.8rem)/1.35 var(--serif); }
-.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+.hero { position: relative; z-index: 1; display: grid; grid-template-rows: 1fr auto; align-items: center; min-height: calc(100vh - 4.6rem); min-height: calc(100svh - 4.6rem);   /* the whole screen under the top bar */ text-align: center; background: var(--deep); color: #fff; }
+/* The photo stays put while the page scrolls over it: it is pinned to the screen and the band
+   is a window onto it (clip-path), which unlike background-attachment also works on phones. */
+.hero-photos { position: absolute; inset: 0 0 1px; clip-path: inset(0); }
+.hero-photos > img { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; object-position: 49% 85%;   /* the same framing as the old site */ opacity: 0; transition: opacity 1.4s ease; }
+.hero-photos > img.on { opacity: 1; }
+.hero-nav { position: absolute; z-index: 1; right: var(--gutter); top: 1rem; display: flex; align-items: center; gap: .5rem; }
+.hero-nav button { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: #fff; font: 400 1.5rem/1 var(--serif); cursor: pointer; }
+.hero-nav button:hover { color: var(--sand); }
+.hero-nav .dot { position: relative; width: 1.5rem; }
+.hero-nav .dot::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: .5rem; height: .5rem; margin: -.25rem; border: 1px solid #fff; border-radius: 50%; }
+.hero-nav .dot[aria-current]::before { background: var(--sand); border-color: var(--sand); }
+.hero::after { content: ""; position: absolute; inset: 0; background: rgba(83, 36, 37, .48); }   /* the warm brown wash from the old site */
+.hero > .wrap { position: relative; z-index: 1; }   /* above the wash */   /* an even wash: the words sit in the middle of the photo */
+/* The name stands alone on the photo; the tagline and buttons have their own band beneath it. */
+.hero > .wrap { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.hero h1 { text-shadow: 0 1px 1.25rem rgba(25, 20, 20, .45); }
+.hero .down { position: absolute; z-index: 1; left: 50%; bottom: clamp(1rem, 3vh, 2rem); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -1.375rem; color: var(--light); opacity: .8; animation: nudge 2.4s ease-in-out infinite; }
+.hero .down:hover { color: var(--sand); opacity: 1; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(.4rem); } }
+@media (prefers-reduced-motion: reduce) { .hero .down { animation: none; } }
+.hero-foot { position: relative; z-index: 1; padding: 0 0 clamp(4.25rem, 9vh, 5.5rem); color: #fff; text-align: center; }   /* tagline and buttons at the foot of the photo, just above the arrow */
+.hero-foot .lede { text-shadow: 0 1px .9rem rgba(25, 20, 20, .55); }
+.hero-foot .actions { justify-content: center; }
+.hero h1 { font-weight: 400; font-size: clamp(1.9rem, 5.6vw, 4.5rem); letter-spacing: .14em; text-transform: uppercase; color: var(--sand); }
+.hero h1 { margin-right: -.14em; }   /* the last letter's spacing would push the name off centre */
+.hero h1 small { display: block; margin: 1.1rem calc(.14em - .55em) 0 0; font: 500 clamp(.8rem, 1.5vw, 1.05rem)/1 var(--sans); letter-spacing: .55em; color: var(--light); }
+.hero-foot .lede span { display: block; }   /* each line of the tagline on its own line */
+@media (min-width: 48rem) { .hero-foot .lede { max-width: none; } .hero-foot .lede span { white-space: nowrap; } }
+.hero-foot .lede { max-width: 56ch; text-wrap: balance; margin: 0 auto; font: 400 clamp(1rem, 1.7vw, 1.2rem)/1.6 var(--sans); color: var(--light); }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
 
 /* ---------- home: intro ---------- */
-.intro { padding-block: var(--band); background: #fff; text-align: center; }
-.intro p { max-width: 38ch; margin-inline: auto; font: 400 clamp(1.35rem, 2.5vw, 1.95rem)/1.42 var(--serif); text-wrap: balance; }
+/* A cream box under Design-and-build, held in from both sides, whose lower edge laps onto Services. */
+.intro { --lap: clamp(2rem, 4vw, 3.25rem); position: relative; z-index: 1; background: var(--sand-pale); text-align: center; }
+.still > .intro { isolation: isolate; background: none; }
+.still > .intro::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wash-cream); }   /* the same cream wash as the band above */
+.intro-box { position: relative; top: var(--lap); padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem); background: var(--sand-light); color: var(--ink); box-shadow: 0 1.25rem 2.5rem -1rem rgba(25, 42, 61, .35); font: 400 clamp(1.25rem, 2.3vw, 1.8rem)/1.42 var(--serif); text-wrap: balance; }
+.intro-text p { text-align: center; text-wrap: balance; }   /* phones: centred lines, whole words */
+@media (min-width: 40rem) { .intro-text p:only-child { text-align: justify; text-align-last: center; text-wrap: wrap; } }   /* one block with the same margin both sides */
+.intro-text { font: 400 clamp(1.15rem, 2vw, 1.4rem)/1.5 var(--serif); letter-spacing: .08em; }   /* the same lettering as the line that opens Contact */
+.intro-text .nb { white-space: nowrap; }   /* hyphenated words such as built-ins stay on one line */
+.intro-text p + p { margin-top: .35em; text-align: center; text-wrap: balance; }   /* a closing line set on its own, centred */   /* straight edges both sides, like the other text boxes */
+.intro { padding-top: 1.25rem; }   /* padding, not a margin on the box: a margin would open a strip of bare photo between the bands */
+.intro-box .towns { gap: .6rem 2rem; max-width: none; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--sand); }   /* one quiet line of town names under a hairline, not a row of buttons */
+.intro-box .towns li { padding: 0; border: 0; font-size: .7rem; letter-spacing: .2em; color: rgba(25, 42, 61, .72); white-space: nowrap; }
+.intro-box { max-width: 62rem; margin-inline: auto; }   /* centred under Design-and-build */
+.intro-box { background: var(--sand-soft); border: 1px solid var(--sand); }   /* the same pale card as the clients box */
+.intro.lead { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.about.has-bg:has(+ .intro)::after { background: linear-gradient(to bottom, var(--wash-dark) var(--lap), var(--wash-cream) var(--lap)); }   /* cream to the bottom: the box below does the lapping onto Works */
+.intro + section { padding-top: calc(var(--band) + clamp(2rem, 4vw, 3.25rem)); }   /* room for the box that laps in from above */
+.approach:has(+ .intro), .services:has(+ .intro) { padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+/* Under Services the box sits on About's cream with only its top edge lapping up onto the teal. */
+.services + .intro { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.services + .intro::after { background: linear-gradient(to bottom, var(--wash-dark) var(--lap), var(--wash-cream) var(--lap)); }
+.services + .intro .intro-box { top: 0; }
+.services:has(+ .intro) { padding-bottom: var(--band); }
+
+/* ---------- home: design and build ---------- */
+.approach { padding-block: var(--band); background: var(--sand-pale); }
+.approach .wrap { display: grid; gap: 1.5rem clamp(2.5rem, 6vw, 5rem); }
+.approach h2 { padding-bottom: 1.4rem; border-bottom: 2px solid var(--sand);   /* a slightly heavier rule under the heading, running across above the text */ overflow: hidden; color: rgba(25, 42, 61, .5); font-size: clamp(1.3rem, 3vw, 2.2rem); line-height: 1.4; }
+.approach h2 span { display: inline-block; translate: var(--drift, 0) 0; }   /* slides in from the left as it scrolls up the screen (site.js) */
+.approach-text p + p:last-child { margin-top: 1.1em; font: italic 400 clamp(1.35rem, 2.5vw, 1.8rem)/1.35 var(--serif); letter-spacing: 0; }   /* the closing line: larger, in the italic serif */
+.approach-text p + p:not(:last-child) { margin-top: .2em; }   /* sentences set one per line, close together */
+.approach-text { max-width: 54rem; margin-inline: auto; text-align: center; text-wrap: balance; }   /* centred on the page under the heading */
+.approach-text p { font: 400 clamp(1rem, 1.7vw, 1.2rem)/1.6 var(--sans); }   /* the same as the line under the name on the hammer photo */
+.approach-text p + p { margin-top: 1.1rem; }
 
 /* ---------- home: services ---------- */
-.services { padding-block: var(--band); background: var(--deep); color: #fff; }
-.ghost { margin-bottom: -.2em; overflow: hidden; font: 400 clamp(2.6rem, 11vw, 8rem)/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; text-align: right; color: rgba(255, 255, 255, .07); user-select: none; }
-.services h2 { color: var(--sand); }
-.service-grid { display: grid; gap: 3rem clamp(2.5rem, 6vw, 5rem); margin-top: 2.5rem; }
-.service { padding-top: 1.6rem; border-top: 1px solid rgba(205, 189, 162, .55); }
-.service h3 { margin-bottom: .9rem; font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
-.service p { max-width: 60ch; font-size: 1rem; color: rgba(255, 255, 255, .84); }
+.services { position: relative; isolation: isolate; padding-block: var(--band); background: var(--deep); color: #fff; }
+
+/* A photo behind a band, under a wash of colour. The photo is pinned to the screen and each band is
+   a window onto it, so Services, About and Recent Works read as one still picture the page slides
+   over: teal over Services and Recent Works, cream over About. */
+.still { position: relative; isolation: isolate; clip-path: inset(0); }
+.still > .bg { position: fixed; top: 0; left: 0; z-index: -2; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; }
+.still > .has-bg { position: relative; isolation: isolate; background: none; }
+.has-bg::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.services.has-bg::after, .work.has-bg::after { background: var(--wash-dark); }   /* the dark slate of the top bar, with the photo just showing through */
+/* The teal of Services and Recent Works runs a little way into About at the top and bottom, and the
+   Philosophy and Experience boxes sit flush with About's edges, so each box laps onto its neighbour. */
+.about.has-bg { --lap: clamp(2rem, 4vw, 3.25rem); padding-block: 0; }
+.approach.has-bg::after { background: var(--wash-cream); }
+.approach.has-bg h2 { color: rgba(25, 42, 61, .5); }   /* faded, like the Services word */
+.about.has-bg::after { background: linear-gradient(to bottom, var(--wash-dark) var(--lap), var(--wash-cream) var(--lap), var(--wash-cream) calc(100% - var(--lap)), var(--wash-dark) calc(100% - var(--lap))); }
+.about.has-bg .experience { align-self: end; }
+.intro + .about.has-bg::after { background: linear-gradient(to bottom, var(--wash-cream) calc(100% - var(--lap)), var(--wash-dark) calc(100% - var(--lap))); }
+/* As on the old site: a very large, faint word set to the right, over a hairline. It slides sideways as it scrolls (site.js). */
+.services-title { padding-bottom: .12em; border-bottom: 1px solid rgba(175, 187, 209, .22); overflow: hidden; font: 400 clamp(2.6rem, 10.5vw, 6.2rem)/1 var(--sans); letter-spacing: .15em; text-transform: uppercase; text-align: right; color: rgba(175, 187, 209, .16); }
+.services-title span { display: inline-block; margin-right: -.15em; translate: var(--drift, 0) 0; }
+.work.has-bg .section-head { color: #fff; }
+.work.has-bg .section-head .label { color: var(--haze); }   /* slides in from the side as it scrolls up the screen (site.js) */
+.work.has-bg .more { color: #fff; }
+.service-grid { display: grid; gap: 3.5rem clamp(2.5rem, 8vw, 7rem); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.service .icon { display: block; margin-bottom: 1.1rem; color: var(--sand); }
+.service h3 { margin-bottom: .9rem; font-size: clamp(1.5rem, 2.2vw, 1.8rem); line-height: 1.2; color: var(--sand); }
+.service p { max-width: 60ch; font-size: 1rem; line-height: 1.65; color: var(--light); }
 .service p + p { margin-top: .9rem; }
 
 /* ---------- home: philosophy, portrait, experience ---------- */
-.about { padding-block: var(--band); background: var(--paper); }
+.about { padding-block: var(--band); background: var(--sand-pale); }   /* same ground as the design-and-build band */
+/* As on the old site, but held in from the left edge: the slate Philosophy box, the portrait
+   stands beside it a little lower, and the sand Experience box laps over both and hangs below. */
 .about-grid { display: grid; gap: 2.75rem; }
-.philosophy { position: relative; padding-block: clamp(2.25rem, 5vw, 4rem); color: #fff; }
-.philosophy::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--gutter)); background: var(--slate); }
 .about-grid > * { position: relative; z-index: 0; }
-.philosophy blockquote { margin-top: 1.5rem; font: italic 400 clamp(1.25rem, 2vw, 1.55rem)/1.5 var(--serif); }
-.by { margin-top: 1.5rem; font: 500 .8125rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: #e9e1d2; }
-.by::before { content: ""; display: inline-block; width: 2.5rem; height: 1px; margin-right: 1rem; vertical-align: middle; background: var(--sand); }
-.portrait { width: min(100%, 24rem); margin: var(--over, 1.6rem) auto; }
+.philosophy { padding: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem) calc(clamp(2.25rem, 5vw, 4rem) + 2.75rem); background: #3a5a64; color: #fff; }   /* the Services teal, a few steps lighter, with sand accents */
+.philosophy h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); color: var(--sand); }
+.philosophy blockquote { margin-top: 1.75rem; font: 400 1rem/1.75 var(--sans); color: var(--light); }
+.by { margin-top: 1.75rem; font: 500 .9375rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--sand); }
+.by::after { content: ""; display: block; width: 3rem; height: 1px; margin-top: 1.75rem; background: var(--sand); opacity: .7; }
+.portrait { z-index: 1; width: min(96%, 28rem); margin: -2.75rem auto; box-shadow: 0 1.25rem 2.5rem rgba(25, 42, 61, .28); }   /* laps over the box above and the box below */
 .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
-.experience { padding: clamp(1.75rem, 4vw, 3rem); background: var(--sand); }
-.experience h2 { margin-bottom: 1rem; font-size: clamp(1.7rem, 3vw, 2.2rem); }
-.experience p { font-size: 1rem; }
+.experience { padding: calc(clamp(1.75rem, 4vw, 3rem) + 2.75rem) clamp(1.75rem, 4vw, 3rem) clamp(1.75rem, 4vw, 3rem); background: var(--sand-light); box-shadow: 0 1.25rem 2.5rem -1rem rgba(25, 42, 61, .3); }
+.experience h2 { margin-bottom: 1.25rem; font-size: clamp(1.9rem, 3vw, 2.5rem); }
+.experience p { font-size: 1rem; line-height: 1.75; }   /* same size and line spacing as the Philosophy quote */
+.experience .more-link { margin-top: 1.75rem; }
 
 /* ---------- project cards (home and Works) ---------- */
 .work { padding-block: var(--band); background: var(--sand-pale); }
 .section-head { margin-bottom: clamp(2rem, 5vw, 3.5rem); text-align: center; }
-.section-head .label { color: var(--muted); letter-spacing: .6em; }
-.section-head h2 { margin-top: .6rem; font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: .14em; text-transform: uppercase; }
+.section-head::before, .section-head::after { content: ""; display: block; width: 1px; height: clamp(2rem, 4vw, 3rem); margin-inline: auto; background: currentColor; opacity: .45; }   /* a short upright line above and below the title */
+.section-head::before { margin-bottom: clamp(1.25rem, 2.4vw, 1.75rem); }
+.section-head::after { margin-top: clamp(1.25rem, 2.4vw, 1.75rem); }
+.section-head .label { font-weight: 400; font-size: clamp(.8rem, 1.2vw, .9rem); letter-spacing: .5em; text-indent: .5em; color: var(--title); }   /* the lighter word over the heavier one */
+.section-head h2 { margin-top: .5rem; font-weight: 400; font-size: clamp(1.75rem, 3.4vw, 2.3rem); line-height: 1.1; letter-spacing: .16em; text-indent: .16em; text-transform: uppercase; }
 .cards { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
-.card { display: grid; background: #fff; box-shadow: 0 24px 48px -32px rgba(25, 42, 61, .45); }
+.card { display: grid; background: var(--sand-light); box-shadow: 0 24px 48px -32px rgba(25, 42, 61, .45); }
 .card-photo { display: block; min-height: 12rem; background: var(--sand); }
 .card-photo img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .card-text { display: grid; align-content: center; justify-items: center; gap: 1.1rem; padding: clamp(2rem, 5vw, 3.75rem); text-align: center; }
-.card-text .label { color: var(--muted); }
 .card h3 { font: 500 clamp(1.1rem, 2vw, 1.35rem)/1.5 var(--sans); letter-spacing: .24em; text-transform: uppercase; }
-.rule { width: 2.75rem; height: 1px; background: var(--sand); }
-.card-text > p:not(.label) { max-width: 32ch; color: var(--muted); }
+.rule { width: 2.75rem; height: 1px; background: var(--ink); opacity: .35; }
+.card-text > p:not(.label) { max-width: 32ch; }
 .more { margin-top: clamp(2rem, 5vw, 3.5rem); text-align: center; }
+
+/* ---------- town chips (in the intro box) ---------- */
+.towns { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; max-width: 52rem; margin: 2.25rem auto 0; padding: 0; list-style: none; }
+.towns li { padding: .7rem 1.2rem; border: 1px solid rgba(25, 42, 61, .45); font: 500 .75rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
 
 /* ---------- inner pages ---------- */
 .page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(5rem, 11vw, 8rem); background: var(--deep); color: #fff; }
 .page-head .label { margin-bottom: 1rem; color: var(--sand); }
-.page-head h1 { font-weight: 400; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: .1em; text-transform: uppercase; }
-.page-head .lede { max-width: 44ch; margin-top: 1.25rem; font: italic 400 clamp(1.2rem, 2.2vw, 1.5rem)/1.4 var(--serif); color: rgba(255, 255, 255, .88); }
+.page-head h1 { font-weight: 400; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: .1em; text-transform: uppercase; color: var(--sand); }
+.page-head .lede { max-width: 44ch; margin-top: 1.25rem; font: italic 400 clamp(1.2rem, 2.2vw, 1.5rem)/1.4 var(--serif); color: var(--light); }
 .work.plain, .project { margin-top: clamp(-5.5rem, -7vw, -3rem); padding-block: 0 var(--band); background: none; }
 .cover { margin-bottom: clamp(2.5rem, 6vw, 4rem); background: var(--sand-pale); }
 .cover img { width: 100%; max-height: 80vh; object-fit: cover; }
@@ -148,42 +250,61 @@ p, figure, blockquote { margin: 0; }
 .lightbox [data-act="next"] { bottom: .5rem; right: .5rem; }
 
 /* ---------- contact and footer ---------- */
-.contact { padding-block: var(--band); background: var(--sand); text-align: center; }
+.contact { padding-block: var(--band); background: var(--sand-light); text-align: center; }
+.contact.has-map { position: relative; isolation: isolate; overflow: hidden; }
+.contact .map { position: absolute; inset: -9rem 0; z-index: -2; width: 100%; height: calc(100% + 18rem); border: 0; pointer-events: none; }   /* taller than the band, so Google's own buttons and footer fall outside it */
+.contact.has-map::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(217, 205, 184, .6); }
 .contact .lead { max-width: 44ch; margin-inline: auto; font: 400 clamp(1.15rem, 2vw, 1.4rem)/1.4 var(--serif); letter-spacing: .08em; text-wrap: balance; }
 .contact h2 { margin-block: .75rem 2.25rem; font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.25rem); letter-spacing: .14em; text-transform: uppercase; }
 .contact .phone, .contact .email { display: inline-block; margin: .5rem 0 1.75rem; font: 400 clamp(1.8rem, 4.5vw, 2.75rem)/1.2 var(--serif); letter-spacing: .08em; text-decoration: none; border-bottom: 1px solid transparent; }
 .contact .email { font-size: clamp(1.2rem, 3vw, 1.6rem); overflow-wrap: anywhere; }
 .contact .phone:hover, .contact .email:hover { border-bottom-color: var(--ink); }
 .signoff { margin-top: .5rem; font: italic 400 1.3rem/1.4 var(--serif); }
-.foot { padding-block: 2.5rem; background: var(--deep); color: rgba(255, 255, 255, .82); font-size: .875rem; }
+.foot { padding-block: 2.5rem; background: var(--deep); color: var(--light); font-size: .875rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .foot img { width: 3.5rem; height: 3.5rem; }
-.foot .small { margin-left: auto; font-size: .8125rem; color: rgba(255, 255, 255, .62); }
+.foot .small { margin-left: auto; font-size: .8125rem; color: var(--haze); }
 .foot a { color: inherit; }
+
+/* ---------- fade in on scroll (site.js adds .reveal to blocks below the fold) ---------- */
+.reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
 
 /* ---------- wider screens ---------- */
 @media (min-width: 46rem) {
   .service-grid { grid-template-columns: 1fr 1fr; }
+  .approach .wrap { grid-template-columns: 1fr 2fr; row-gap: 1.75rem; }
+  .approach h2 { grid-area: 1 / 1 / 2 / 3; }   /* spans both columns so its rule runs over the text on the right */
+  .approach-text { grid-area: 2 / 1 / 3 / 3; }   /* across both columns, centred */
   .card { grid-template-columns: 1.2fr 1fr; }
   .card:nth-child(even) .card-photo { order: 2; }
 }
 @media (min-width: 60rem) {
-  .about-grid { grid-template-columns: 7fr 5fr; gap: 0 clamp(3rem, 6vw, 5.5rem); align-items: start; }
-  .philosophy { grid-area: 1 / 1; padding-bottom: 7rem; padding-right: clamp(2rem, 4vw, 3.5rem); }
-  .philosophy::before { inset: 0 0 0 -50vw; }
-  .portrait { grid-area: 1 / 2 / span 2; align-self: center; width: 100%; margin: 2rem 0; }
-  .experience { grid-area: 2 / 1; margin: -4rem 0 0 clamp(2rem, 6vw, 5rem); }
+  .clients.boxed .clients-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }   /* words left, the four points right */
+  .clients.boxed .clients-in .points { margin-top: 0; }
+  .approach:has(+ .intro) { padding-bottom: .5rem; }   /* brings the box up close to the text (a negative margin here would stack the two cream washes into a pale stripe) */   /* on the left, held in from the page margin */
+  .about-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; align-items: start; }
+  .philosophy { grid-area: 1 / 1 / 2 / 9; padding: clamp(4rem, 8vw, 7rem) calc(25% + clamp(2rem, 4vw, 3.5rem)) clamp(11rem, 17vw, 15rem) clamp(2.5rem, 5vw, 4.5rem); }   /* the big slate box: two-thirds of the row, the portrait laps over its right side */
+  .portrait { grid-area: 1 / 7 / 3 / 12; z-index: 1; width: auto; margin: clamp(5rem, 9vw, 8rem) -2.5rem 0 -.75rem; }   /* a touch wider than its five columns, into the spare one on the right */
+  .experience { grid-area: 2 / 2 / 3 / 7; z-index: 2; margin: clamp(-8rem, -9vw, -5rem) -3.5rem 0 0; padding: clamp(2rem, 4vw, 3.25rem); }
 }
 
 /* ---------- phones ---------- */
-@media (max-width: 61.99rem) {
+@media (max-width: 67.99rem) {
   .top { position: static; }
+  .hero { min-height: calc(100svh - 6.5rem); }
   .top .wrap { gap: .25rem 1rem; }
   .brand { flex: 1; min-width: 0; }
+  .top .tel { order: 1; }
+  .top .login { order: 2; padding: .65rem .8rem; letter-spacing: .16em; }
   .top nav { order: 3; width: 100%; margin-left: 0; gap: 1.4rem; }
 }
 @media (max-width: 45.99rem) {
-  .brand { font-size: .6875rem; letter-spacing: .2em; }
+  .brand b { font-size: 1.25rem; }
+  .brand .mark { width: 2.25rem; height: 2.25rem; }
+  .brand { gap: .6rem; }
+  .brand small { font-size: .5625rem; letter-spacing: .18em; white-space: nowrap; }
+  .top .tel { display: none; }   /* the hero has a Call button; the bar keeps the name and the login */
   .framed { --off: .4rem; --over: .9rem; }
   .foot .small { margin-left: 0; }
 }
@@ -192,3 +313,64 @@ p, figure, blockquote { margin: 0; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+.hero .actions { justify-content: center; }
+
+/* The wash runs a hair past the first and last band, so no bare line of photo shows at the group's edges. */
+.still > .bg + .has-bg::after { top: -2px; }
+.still > .has-bg:last-child::after { bottom: -2px; }
+
+/* ---------- contact form ---------- */
+.form { max-width: 40rem; margin: .5rem auto 2.5rem; text-align: left; }
+.form > .label { margin-bottom: 1.25rem; text-align: center; }
+.form .hp { position: absolute; left: -200vw; }   /* a trap for spam robots; people never see it */
+.fields { display: grid; gap: 1rem; }
+.form label { display: grid; gap: .4rem; font: 500 .75rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.form label small { font-size: inherit; letter-spacing: .08em; text-transform: none; }
+.form input, .form select, .form textarea { width: 100%; padding: .8rem .9rem; border: 1px solid rgba(25, 42, 61, .35); border-radius: 0; background: rgba(255, 255, 255, .88); color: var(--ink); font: 400 1rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
+.form textarea { resize: vertical; min-height: 8rem; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--deep); outline-offset: 1px; background: #fff; }
+.form button.btn { display: block; margin: 1.5rem auto 0; cursor: pointer; }
+.form button.btn[disabled] { opacity: .6; cursor: default; }
+.form-note { min-height: 1.5em; margin-top: 1rem; text-align: center; font: 400 1.1rem/1.4 var(--serif); }
+.form-note.bad { color: #7a2e30; }
+@media (min-width: 40rem) {
+  .fields { grid-template-columns: 1fr 1fr; }
+  .fields .wide { grid-column: 1 / -1; }
+}
+
+/* ---------- home: for our clients ---------- */
+.clients { padding-block: var(--band); background: var(--deep); border-top: 1px solid rgba(205, 189, 162, .25); color: #fff; }
+.clients .wrap { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.clients .label { color: var(--sand); }
+.clients-title { margin: 1rem 0 1.25rem; font: 500 clamp(1.9rem, 4vw, 2.75rem)/1.15 var(--serif); }
+.clients-text > p:not(.clients-title):not(.soon) { max-width: 46ch; font-size: 1.0625rem; line-height: 1.65; color: var(--light); }
+.clients .btn, .clients .soon { margin-top: 1.75rem; }
+.clients .soon { display: inline-block; padding: .9rem 1.6rem; border: 1px solid rgba(205, 189, 162, .6); color: var(--sand); font: 500 .75rem/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; }
+.points { display: grid; gap: 1rem; }
+.point { padding: 1.5rem; background: var(--deep-2); }
+.point h3 { margin-bottom: .5rem; font: 400 1.4rem/1.2 var(--serif); color: var(--sand); }
+.point p { font-size: .9375rem; line-height: 1.55; color: var(--light); }
+@media (min-width: 34rem) { .points { grid-template-columns: 1fr 1fr; } }
+/* Inside Design-and-build it is a dark box beside the cream one, and laps down onto Services with it. */
+.clients.boxed { position: relative; top: var(--lap); padding: clamp(1.75rem, 4vw, 2.75rem); border: 1px solid rgba(205, 189, 162, .3); box-shadow: 0 1.25rem 2.5rem -1rem rgba(25, 42, 61, .45); text-align: left; scroll-margin-top: 6rem; }
+.clients.boxed .clients-title { margin: .75rem 0 1rem; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.clients.boxed .clients-text > p:not(.clients-title):not(.soon) { font-size: 1rem; }
+.clients.boxed .btn, .clients.boxed .soon { margin-top: 1.25rem; }
+.clients.boxed .points { margin-top: 1.75rem; gap: .9rem; }
+.clients.boxed .point { padding: 1.1rem 1.25rem 1.2rem; background: var(--sand); border-radius: .3rem; }   /* four small cards in the darker tan */
+.clients.boxed .point h3 { margin-bottom: .3rem; font-size: 1.2rem; }
+.clients.boxed .point p { font-size: .875rem; }
+/* Its own tone: a pale card with dark type, so it reads apart from the dark Services band it laps onto. */
+.clients.boxed { background: var(--sand-soft); border-color: var(--sand); color: var(--ink); }
+.clients.boxed .label { color: #3a5a64; font-weight: 500; }   /* teal for the small heading and the card titles, navy for the big line, softer navy for the running text */
+.clients.boxed .clients-title { color: var(--ink); }
+.clients.boxed .clients-text > p:not(.clients-title):not(.soon), .clients.boxed .point p { color: rgba(25, 42, 61, .78); }
+.clients.boxed .soon { border-color: var(--deep); background: var(--deep); color: var(--sand-pale); }
+.clients.boxed .point h3 { color: #2f505a; font-weight: 500; }
+@media (min-width: 60rem) { .clients .wrap { grid-template-columns: 1fr 1fr; } }
+
+
+/* Straight edges on both sides for the running text in Services, Philosophy and Experience.
+   Words may break with a hyphen, which keeps the gaps between words from opening up in narrow columns. */
+.service p, .philosophy blockquote, .experience p:not(.more-link) { text-align: justify; hyphens: manual; -webkit-hyphens: manual; }   /* whole words only: nothing is split across lines */
